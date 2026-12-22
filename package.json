@@ -1,18 +1,19 @@
+
 {
   "name": "chen-mo-yue-winter-wonderland",
-  "version": "1.0.0",
   "private": true,
-  "description": "An interactive 3D Christmas tree experience for Chen Mo Yue",
+  "version": "1.0.0",
+  "type": "module",
   "scripts": {
-    "dev": "vite --host 0.0.0.0",
+    "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview --host 0.0.0.0"
+    "preview": "vite preview"
   },
   "dependencies": {
-    "three": "0.170.0",
-    "gsap": "3.12.5"
+    "gsap": "^3.12.5",
+    "three": "^0.170.0"
   },
   "devDependencies": {
-    "vite": "6.0.5"
+    "vite": "^6.0.5"
   }
 }
