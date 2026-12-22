@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#071326" />
+  <meta name="description" content="A little winter wonderland made for Chen Mo Yue." />
+  <title>For Chen Mo Yue ✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Cinzel:wght@400;500;600&family=Manrope:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <main class="experience">
+    <div id="scene" aria-label="Interactive 3D Christmas tree"></div>
+    <div class="vignette"></div>
+    <section class="message">
+      <p class="overline">A little winter wish</p>
+      <h1>Chen Mo Yue</h1>
+      <p class="subtitle">You make the season feel magical.</p>
+    </section>
+
+    <div class="bottom-ui">
+      <button id="glowButton" class="glow-button" type="button" aria-pressed="false">
+        <span class="button-sparkle">✧</span>
+        <span id="buttonText">Light up the tree</span>
+        <span class="button-arrow">↗</span>
+      </button>
+      <p class="hint">DRAG TO EXPLORE · LET IT SPIN</p>
+    </div>
+    <div class="signature">made with a little love <span>♡</span></div>
+  </main>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

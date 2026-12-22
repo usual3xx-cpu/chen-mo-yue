@@ -1,0 +1,91 @@
+* { box-sizing: border-box; }
+:root { color-scheme: dark; --ink: #f5f3f0; --muted: rgba(226,237,247,.72); --gold: #f4d7a0; }
+html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; }
+body { background: #061326; color: var(--ink); font-family: "Manrope", sans-serif; }
+.experience { position: relative; width: 100%; height: 100%; min-height: 520px; overflow: hidden; isolation: isolate; }
+#scene { position: absolute; inset: 0; z-index: -2; }
+#scene canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+.vignette {
+  position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(ellipse at 50% 54%, transparent 28%, rgba(3,10,24,.18) 68%, rgba(2,7,18,.72) 100%),
+              linear-gradient(180deg, rgba(4,13,29,.55), transparent 31%, transparent 72%, rgba(3,9,22,.7));
+}
+.message {
+  position: absolute; top: 6.5%; left: 0; width: 100%; text-align: center;
+  padding: 0 18px; pointer-events: none; z-index: 2;
+}
+.overline { margin: 0 0 7px; color: var(--gold); text-transform: uppercase; letter-spacing: .27em; font-size: 8px; }
+h1 {
+  margin: 0;
+  font-family: "Bodoni Moda", serif;
+  font-weight: 400;
+  font-size: clamp(44px, 8.4vw, 76px);
+  letter-spacing: -.025em;
+  line-height: .98;
+  color: transparent;
+  background: linear-gradient(
+    108deg,
+    #f4ead7 0%,
+    #fffaf0 22%,
+    #c6d9e8 37%,
+    #fff8e9 49%,
+    #f1d9a8 58%,
+    #fffaf2 72%,
+    #d4e6f1 88%,
+    #f4ead7 100%
+  );
+  background-size: 240% 100%;
+  background-position: 100% 50%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  filter: drop-shadow(0 3px 18px rgba(2,8,20,.95)) drop-shadow(0 0 16px rgba(190,224,255,.16));
+  animation: starlightSweep 8s ease-in-out infinite;
+}
+@keyframes starlightSweep {
+  0%, 12% { background-position: 100% 50%; }
+  58%, 72% { background-position: 0% 50%; }
+  100% { background-position: 100% 50%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  h1 { animation: none; }
+}
+.subtitle {
+  margin: 9px 0 0; color: var(--muted); font-size: clamp(10px, 1.7vw, 12px);
+  font-weight: 300; letter-spacing: .045em; text-shadow: 0 2px 14px #061326;
+}
+.bottom-ui { position: absolute; left: 0; right: 0; bottom: 7%; display: flex; align-items: center; flex-direction: column; gap: 12px; z-index: 3; }
+.glow-button {
+  min-width: 218px; padding: 14px 19px; border: 1px solid rgba(244,215,160,.62);
+  border-radius: 40px; color: #fff4df; background: rgba(12,31,51,.82);
+  box-shadow: 0 0 28px rgba(102,194,235,.12), inset 0 0 18px rgba(255,255,255,.025);
+  backdrop-filter: blur(14px); font: 500 10px "Manrope",sans-serif;
+  letter-spacing: .16em; text-transform: uppercase; cursor: pointer;
+  display: flex; justify-content: space-between; align-items: center; gap: 15px;
+  transition: transform .25s ease, border-color .25s ease, box-shadow .35s ease, background .25s ease;
+}
+.glow-button:hover { transform: translateY(-2px); border-color: #ffe5b4; box-shadow: 0 0 35px rgba(119,207,255,.22); }
+.glow-button:active { transform: scale(.98); }
+.glow-button[aria-pressed="true"] { background: rgba(39,62,76,.9); border-color: #ffe5b4; box-shadow: 0 0 35px rgba(255,213,145,.28), 0 0 65px rgba(104,213,255,.18); }
+.button-sparkle { color: var(--gold); font-size: 16px; }
+.button-arrow { opacity: .7; }
+.hint { margin: 0; font-size: 8px; letter-spacing: .2em; color: rgba(207,224,239,.5); }
+.signature { position: absolute; bottom: 19px; right: 5%; font: italic 12px "Bodoni Moda",serif; letter-spacing: .02em; color: rgba(224,235,244,.5); z-index: 2; }
+.signature span { color: #e8b8bd; font-size: 15px; margin-left: 3px; }
+@media (max-width: 600px) {
+  .message { top: 6%; padding: 0 12px; }
+  h1 { font-size: clamp(40px, 11vw, 57px); }
+  .subtitle { max-width: 280px; margin: 8px auto 0; line-height: 1.5; }
+  .bottom-ui { bottom: 7.5%; }
+  .signature { bottom: 15px; right: 17px; font-size: 10px; }
+}
+@media (max-height: 650px) {
+  .message { top: 4%; }
+  h1 { font-size: clamp(36px, 7vw, 54px); }
+  .bottom-ui { bottom: 4%; }
+  .signature { display: none; }
+}
+/* Mobile performance: avoid expensive backdrop filtering on small GPUs. */
+@media (max-width: 700px) {
+  .glow-button { backdrop-filter: none; -webkit-backdrop-filter: none; background: rgba(12,31,51,.94); }
+  .vignette { background: radial-gradient(ellipse at 50% 54%, transparent 30%, rgba(3,10,24,.2) 70%, rgba(2,7,18,.68) 100%); }
+}
